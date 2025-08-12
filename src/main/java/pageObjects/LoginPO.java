@@ -14,11 +14,13 @@ public class LoginPO extends BasePage {
 
     public void enterUserName(String username){
         waitForElementVisible(driver, LoginPageUI.USERNAME_TEXTBOX);
+        clickToElement(driver, LoginPageUI.USERNAME_TEXTBOX);
         sendKeyToElement(driver, LoginPageUI.USERNAME_TEXTBOX, username);
     }
 
     public void enterPassword(String password){
         waitForElementVisible(driver, LoginPageUI.PASSWORD_TEXTBOX);
+        clickToElement(driver, LoginPageUI.PASSWORD_TEXTBOX);
         sendKeyToElement(driver, LoginPageUI.PASSWORD_TEXTBOX, password);
     }
 
@@ -41,5 +43,15 @@ public class LoginPO extends BasePage {
     public boolean isLoginButtonEnabled(){
         waitForElementVisible(driver, LoginPageUI.LOGIN_BUTTON);
         return isElementEnabled(driver, LoginPageUI.LOGIN_BUTTON);
+    }
+
+    public boolean isForgotPasswordLinkDisplayed(){
+        waitForElementVisible(driver, LoginPageUI.FORGOT_PASSWORD_LINK);
+        return isElementDisplayed(driver, LoginPageUI.FORGOT_PASSWORD_LINK);
+    }
+
+    public boolean isEmailForgotTextboxDisplayed(){
+        waitForElementVisible(driver, LoginPageUI.EMAIL_FORGOT_PASSWORD_TEXTBOX);
+        return isElementDisplayed(driver, LoginPageUI.EMAIL_FORGOT_PASSWORD_TEXTBOX);
     }
 }

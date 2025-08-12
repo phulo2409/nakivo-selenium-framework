@@ -4,18 +4,17 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.testng.Assert;
-import org.testng.annotations.AfterClass;
-import org.testng.annotations.BeforeClass;
-import org.testng.annotations.Test;
+import org.testng.annotations.*;
 import pageObjects.DashboardPO;
 import pageObjects.LoginPO;
+import utils.ReadDataTest;
 
 public class LoginTest {
     WebDriver driver;
     LoginPO loginPage;
     DashboardPO dashboardPO;
 
-    @BeforeClass
+    @BeforeMethod
     public void beforeClass(){
         ChromeOptions options = new ChromeOptions();
         options.setAcceptInsecureCerts(true);
@@ -64,22 +63,41 @@ public class LoginTest {
         loginPage.clickLogin();
         Assert.assertEquals(loginPage.getMessageValidation(), "Incorrect credentials.");
 
+        driver.navigate().refresh();
         loginPage.enterUserName("phulo2409");
         loginPage.enterPassword("P@ssw0rd_Automation_Testing_ThisIsJustADemoForGeneratingAVeryLongPassword_2025_With_SpecialChars_And1234567890!@#$%^&*()_+=-LongPasswordForQA");
         loginPage.clickLogin();
         Assert.assertEquals(loginPage.getMessageValidation(), "Incorrect credentials.");
     }
 
+    @Test(dataProvider = "loginData", dataProviderClass = ReadDataTest.class, priority = 5)
+    public void Dynamic_Testing(String username, String password) {
+        loginPage.enterUserName(username);
+        loginPage.enterPassword(password);
+        loginPage.clickLogin();
+
+        if(username.equalsIgnoreCase("phulo2409") && password.equalsIgnoreCase("97408530")){
+            dashboardPO = new DashboardPO(driver);
+            Assert.assertTrue(dashboardPO.isLogOutButtonDisplayed());
+        } else {
+            Assert.assertEquals(loginPage.getMessageValidation(), "Incorrect credentials.");
+        }
+    }
+
     @Test
-    public void Login_Button_Disabled(){
+    public void UI_Validation(){
         loginPage.enterUserName("");
         loginPage.enterPassword("");
         Assert.assertFalse(loginPage.isLoginButtonEnabled());
+
+        Assert.assertTrue(loginPage.isForgotPasswordLinkDisplayed());
+        loginPage.clickForgot();
+        Assert.assertTrue(loginPage.isEmailForgotTextboxDisplayed());
     }
 
 
 
-    @AfterClass
+    @AfterMethod
     public void cleanBrowser() {
         driver.quit();
     }
