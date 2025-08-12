@@ -52,11 +52,15 @@ public class BasePage {
         return getElement(driver, locator).getText();
     }
 
-    public boolean isElementDisplayed(WebDriver driver, String locator){
+    protected String getElementAttribute(WebDriver driver, String locator, String attribute){
+        return getElement(driver, locator).getAttribute(attribute);
+    }
+
+    protected boolean isElementDisplayed(WebDriver driver, String locator){
         return getElement(driver, locator).isDisplayed();
     }
 
-    public boolean isElementEnabled(WebDriver driver, String locator){
+    protected boolean isElementEnabled(WebDriver driver, String locator){
         return getElement(driver, locator).isEnabled();
     }
 

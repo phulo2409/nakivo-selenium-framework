@@ -54,4 +54,14 @@ public class LoginPO extends BasePage {
         waitForElementVisible(driver, LoginPageUI.EMAIL_FORGOT_PASSWORD_TEXTBOX);
         return isElementDisplayed(driver, LoginPageUI.EMAIL_FORGOT_PASSWORD_TEXTBOX);
     }
+
+    public boolean isPasswordMasked() {
+        waitForElementVisible(driver, LoginPageUI.PASSWORD_TEXTBOX);
+        return getElementAttribute(driver, LoginPageUI.PASSWORD_TEXTBOX, "type").equals("password");
+    }
+
+    public boolean isEmailAcceptOnly(){
+        waitForElementVisible(driver, LoginPageUI.EMAIL_FORGOT_PASSWORD_TEXTBOX);
+        return getElementAttribute(driver, LoginPageUI.EMAIL_FORGOT_PASSWORD_TEXTBOX, "type").equals("email");
+    }
 }

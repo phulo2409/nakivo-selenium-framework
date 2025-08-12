@@ -95,6 +95,13 @@ public class LoginTest {
         Assert.assertTrue(loginPage.isEmailForgotTextboxDisplayed());
     }
 
+    @Test
+    public void Security_Validation(){
+        Assert.assertTrue(loginPage.isPasswordMasked());
+        loginPage.clickForgot();
+        Assert.assertTrue(loginPage.isEmailAcceptOnly());
+    }
+
 
 
     @AfterMethod
